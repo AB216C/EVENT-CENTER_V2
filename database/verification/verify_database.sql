@@ -1,4 +1,6 @@
 SELECT * FROM Customer;
+SELECT * FROM Booking;
+SELECT * FROM Ticket;
 
 SELECT table_name
 FROM information_schema.tables

@@ -17,7 +17,7 @@ CREATE TABLE Customer(
 
 CREATE TABLE Location(
     LocationID UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    name VARCHAR(100) NOT NULL,
+    name VARCHAR(100) NOT NULL UNIQUE,
     address VARCHAR(150) NOT NULL
 );
 
@@ -63,6 +63,7 @@ CREATE TABLE Booking(
     performance_date DATE NOT NULL,
     ticket_quantity INTEGER NOT NULL CHECK(ticket_quantity>0),
     booking_price DECIMAL(10,2) NOT NULL CHECK(booking_price>=0),
+    booking_date TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
     FOREIGN KEY(LocationID, CategoryID) REFERENCES Ticket(LocationID,CategoryID)
 );

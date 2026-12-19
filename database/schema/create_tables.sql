@@ -1,19 +1,71 @@
 CREATE TABLE Artist(
     ArtistID UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     name VARCHAR(100) NOT NULL,
-    phone VARCHAR(100),
-    email VARCHAR(100) NOT NULL UNIQUE,
+    phone VARCHAR(25),
+    email VARCHAR(250) NOT NULL UNIQUE,
     address VARCHAR(150),
-    summary_bio  VARCHAR(250)
-
+    summary_bio  TEXT
 );
 
 CREATE TABLE Customer(
     CustomerID UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     name VARCHAR(100) NOT NULL,
-    phone VARCHAR(100),
+    phone VARCHAR(25),
     email VARCHAR(100) NOT NULL UNIQUE,
-    address VARCHAAR(150)
-    
+    address VARCHAR(150)
+);
+
+CREATE TABLE Location(
+    LocationID UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    name VARCHAR(100) NOT NULL,
+    address VARCHAR(150) NOT NULL
+);
+
+CREATE TABLE Seating_Category(
+    CategoryID UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    category_name VARCHAR(50) NOT NULL UNIQUE
+);
+
+CREATE TABLE Inquiry(
+    InquiryID UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    CustomerID UUID NOT NULL REFERENCES Customer(CustomerID),
+    inquiry_message TEXT NOT NULL,
+    inquiry_status  VARCHAR(50) NOT NULL,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE User_Account(
+    AccountID UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    CustomerID UUID NOT NULL REFERENCES Customer(CustomerID),
+    username VARCHAR(50) NOT NULL UNIQUE,
+    password_hash VARCHAR(255) NOT NULL,
+    account_status VARCHAR(50),
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+
+CREATE TABLE Ticket(
+    LocationID UUID NOT NULL REFERENCES Location(LocationID),
+    CategoryID UUID NOT NULL REFERENCES Seating_Category(CategoryID),
+    capacity INTEGER NOT NULL CHECK(capacity>0),
+    ticket_sold INTEGER NOT NULL DEFAULT 0 CHECK(ticket_sold>=0 AND ticket_sold<=capacity),
+
+    PRIMARY KEY(LocationID, CategoryID)
 
 );
+
+CREATE TABLE Booking(
+    BookingID UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    ArtistID UUID NOT NULL REFERENCES Artist(ArtistID),
+    CustomerID UUID NOT NULL REFERENCES Customer(CustomerID),
+    LocationID UUID NOT NULL,
+    CategoryID UUID NOT NULL,
+    performance_date DATE NOT NULL,
+    ticket_quantity INTEGER NOT NULL CHECK(ticket_quantity>0),
+    booking_price DECIMAL(10,2) NOT NULL CHECK(booking_price>=0),
+
+    FOREIGN KEY(LocationID, CategoryID) REFERENCES Ticket(LocationID,CategoryID)
+);
+
+
+

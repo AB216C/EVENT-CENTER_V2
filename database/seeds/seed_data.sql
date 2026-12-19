@@ -60,43 +60,37 @@ RETURNING AccountID, CustomerID, username, password_hash, account_status, create
 
 -- Ticket SEED DATA
 
-INSERT INTO Ticket(LocationID, categoryID, capacity, ticket_sold)
-
+INSERT INTO Ticket(LocationID, CategoryID, capacity)
 VALUES
-
 ((SELECT LocationID FROM Location WHERE name = 'ATT-Stadium'),
-(SELECT CategoryID FROM Seating_Category WHERE category_name = 'VIP'),30, 20),
+(SELECT CategoryID FROM Seating_Category WHERE category_name = 'VIP'),30),
 ((SELECT LocationID FROM Location WHERE name = 'ATT-Stadium'),
-(SELECT CategoryID FROM Seating_Category WHERE category_name = 'Front'),30, 20),
+(SELECT CategoryID FROM Seating_Category WHERE category_name = 'Front'),30),
 ((SELECT LocationID FROM Location WHERE name = 'ATT-Stadium'),
-(SELECT CategoryID FROM Seating_Category WHERE category_name = 'Middle'),30, 20),
+(SELECT CategoryID FROM Seating_Category WHERE category_name = 'Middle'),30),
 ((SELECT LocationID FROM Location WHERE name = 'ATT-Stadium'),
-(SELECT CategoryID FROM Seating_Category WHERE category_name = 'Back'),30, 20),
-
+(SELECT CategoryID FROM Seating_Category WHERE category_name = 'Back'),30),
 
 ((SELECT LocationID FROM Location WHERE name = 'Memorial-Stadium'),
-(SELECT CategoryID FROM Seating_Category WHERE category_name = 'VIP'),40, 25),
-
+(SELECT CategoryID FROM Seating_Category WHERE category_name = 'VIP'),40),
 ((SELECT LocationID FROM Location WHERE name = 'Memorial-Stadium'),
-(SELECT CategoryID FROM Seating_Category WHERE category_name = 'Front'),40, 25),
-
+(SELECT CategoryID FROM Seating_Category WHERE category_name = 'Front'),40),
 ((SELECT LocationID FROM Location WHERE name = 'Memorial-Stadium'),
-(SELECT CategoryID FROM Seating_Category WHERE category_name = 'Middle'),40, 25),
-
+(SELECT CategoryID FROM Seating_Category WHERE category_name = 'Middle'),40),
 ((SELECT LocationID FROM Location WHERE name = 'Memorial-Stadium'),
-(SELECT CategoryID FROM Seating_Category WHERE category_name = 'Back'),40, 30),
+(SELECT CategoryID FROM Seating_Category WHERE category_name = 'Back'),40),
 
 
 ((SELECT LocationID FROM Location WHERE name = 'Patriot-Stadium'),
-(SELECT CategoryID FROM Seating_Category WHERE category_name = 'VIP'),50, 40),
+(SELECT CategoryID FROM Seating_Category WHERE category_name = 'VIP'),50),
+((SELECT LocationID FROM Location WHERE name = 'Patriot-Stadium'),
+(SELECT CategoryID FROM Seating_Category WHERE category_name = 'Front'),50),
+((SELECT LocationID FROM Location WHERE name = 'Patriot-Stadium'),
+(SELECT CategoryID FROM Seating_Category WHERE category_name = 'Middle'),50),
+((SELECT LocationID FROM Location WHERE name = 'Patriot-Stadium'),
+(SELECT CategoryID FROM Seating_Category WHERE category_name = 'Back'),50)
 
-((SELECT LocationID FROM Location WHERE name = 'Patriot-Stadium'),
-(SELECT CategoryID FROM Seating_Category WHERE category_name = 'Front'),50, 30),
-
-((SELECT LocationID FROM Location WHERE name = 'Patriot-Stadium'),
-(SELECT CategoryID FROM Seating_Category WHERE category_name = 'Middle'),50, 40),
-((SELECT LocationID FROM Location WHERE name = 'Patriot-Stadium'),
-(SELECT CategoryID FROM Seating_Category WHERE category_name = 'Back'),50, 30);
+RETURNING LocationID, CategoryID, capacity, ticket_sold;
 
 
 -- Booking SEED DATA

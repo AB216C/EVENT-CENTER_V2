@@ -26,6 +26,21 @@ CREATE TABLE Seating_Category(
     category_name VARCHAR(50) NOT NULL UNIQUE
 );
 
+CREATE TABLE Department(
+    DepartmentID UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    department_name VARCHAR(50) NOT NULL UNIQUE
+);
+
+CREATE TABLE Employee(
+    EmployeeID UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    DepartmentID UUID NOT NULL REFERENCES Department(DepartmentID),
+    name VARCHAR(100) NOT NULL,
+    phone VARCHAR(25),
+    email VARCHAR(100) NOT NULL UNIQUE,
+    address VARCHAR(150)
+);
+
+
 CREATE TABLE Inquiry(
     InquiryID UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     CustomerID UUID NOT NULL REFERENCES Customer(CustomerID),
@@ -36,11 +51,16 @@ CREATE TABLE Inquiry(
 
 CREATE TABLE User_Account(
     AccountID UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    CustomerID UUID NOT NULL REFERENCES Customer(CustomerID),
+
+    CustomerID UUID REFERENCES Customer(CustomerID),
+    EmployeeID UUID REFERENCES Employee(EmployeeID),
+
     username VARCHAR(50) NOT NULL UNIQUE,
     password_hash VARCHAR(255) NOT NULL,
-    account_status VARCHAR(50),
-    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+    account_status VARCHAR(50) NOT NULL,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    CHECK((CustomerID IS NULL AND EmployeeID IS NOT NULL) OR (CustomerID IS NOT NULL and EmployeeID IS NULL))
 );
 
 

@@ -17,7 +17,7 @@
       crossorigin="anonymous"
     />
 
-    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="css/index.css">
     
   </head>
 
@@ -39,9 +39,9 @@
           aria-label="Toggle navigation">
 
             <span class="navbar-toggler-icon"></span>
-           </button>
+          </button>
           <!-- Sidebar -->
-           <div class="sidebar offcanvas offcanvas-start" tabindex="-1" id="offcanvasNavbar" aria-labelledby="offcanvasNavbarLabel">
+          <div class="sidebar offcanvas offcanvas-start" tabindex="-1" id="offcanvasNavbar" aria-labelledby="offcanvasNavbarLabel">
             <!-- Sidebar header -->
             <div class="offcanvas-header text-dark border-bottom">
               <h5 class="offcanvas-title" id="offcanvasNavbarLabel">NConcert</h5>
@@ -55,30 +55,30 @@
           <div class="offcanvas-body d-flex flex-lg-row flex-column p-4 p-lg-0">
             <ul class="navbar-nav justify-content-center align-items-center fs-5 flex-grow-1 pe-3 text-dark">
               <li class="nav-item mx-2">
-                <a class="nav-link text-dark fw-bolder" aria-current="page" href="index.html">Home</a>
+                <a class="nav-link text-dark fw-bolder" aria-current="page" href="./">Home</a>
               </li>
               <li class="nav-item mx-2 fw-bolder">
-                <a class="nav-link text-dark" href="events.html">Events</a>
-              </li>
-
-              <li class="nav-item mx-2 fw-bolder">
-                <a class="nav-link text-dark" href="foodmenu.html">Food Menu</a>
+                <a class="nav-link text-dark" href="pages/events.html">Events</a>
               </li>
 
               <li class="nav-item mx-2 fw-bolder">
-                <a class="nav-link text-dark" href="location.html">Location</a>
+                <a class="nav-link text-dark" href="pages/foodmenu.html">Food Menu</a>
               </li>
 
               <li class="nav-item mx-2 fw-bolder">
-                <a class="nav-link text-dark" href="contact.html">Contact us</a>
+                <a class="nav-link text-dark" href="pages/location.html">Location</a>
+              </li>
+
+              <li class="nav-item mx-2 fw-bolder">
+                <a class="nav-link text-dark" href="pages/contact.html">Contact us</a>
               </li>
 
             </ul>
             <!-- Login/sin up links -->
             <div class="d-flex justify-content-center flex-lg-row flex-column align-items-center gap-3">
-              <a href="sign_in.html" class="text-white text-decoration-none px-3 py-2 rounded-2 bg-dark">Sign In</a>
-              <a href="sign_up.html" class="text-white text-decoration-none px-3 py-2 rounded-2 bg-dark">Sign Up</a>
-              <a href="buytickets_price.html" class="text-white text-decoration-none px-3 py-2 rounded-4 bg-warning fw-bolder">Buy Ticket</a>
+              <a href="pages/sign_in.html" class="text-white text-decoration-none px-3 py-2 rounded-2 bg-dark">Sign In</a>
+              <a href="pages/sign_up.html" class="text-white text-decoration-none px-3 py-2 rounded-2 bg-dark">Sign Up</a>
+              <a href="pages/buytickets_price.html" class="text-white text-decoration-none px-3 py-2 rounded-4 bg-warning fw-bolder">Buy Ticket</a>
             </div>
             </div>
           </div>
@@ -101,7 +101,7 @@
     
             <div class="carousel-inner">
             <div class="carousel-item active" data-bs-interval="3000">
-              <img src="projectpicts/concert2.jpg" class="d-block w-100" alt="Moon Image" style="height:700px">
+              <img src="assets/concert2.jpg" class="d-block w-100" alt="Moon Image" style="height:700px">
               <div class="carousel-caption d-none d-md-block">
                 <h1>Let's have a good time</h1> 
                 <p>Our goal is to help you build memorable experiences</p>
@@ -111,8 +111,9 @@
   
             <div class="carousel-item" data-bs-interval="3000">
               <div class="d-flex">       
-                <img src="projectpicts/africanfood.webp" class="d-block w-50" alt="Tesla car" style="height:700px">
-                <img src="projectpicts/americanfood.jpg" class="d-block w-50" alt="Tesla car" style="height:700px">
+                <img src="assets/africanfood.webp" class="d-block w-50" alt="Tesla car" style="height:700px">
+                <img src="assets/americanfood.jpg" class="d-block w-50" alt="Tesla car" style="height:700px">
+
             </div>
             <div class="carousel-caption d-none d-md-block">
                 <h1>African and American food</h1>
@@ -122,8 +123,8 @@
   
             <div class="carousel-item" data-bs-interval="3000">
               <div class="d-flex">
-                <img src="projectpicts/Kendrick Lamar.avif" class="d-block w-50"  alt="My dog" style="height:700px">
-                <img src="projectpicts/donwilliam_pic.jpg" class="d-block w-50" alt="Tesla car" style="height:700px">
+                <img src="assets/Kendrick Lamar.avif" class="d-block w-50"  alt="My dog" style="height:700px">
+                <img src="assets/donwilliam_pic.jpg" class="d-block w-50" alt="Tesla car" style="height:700px">
               </div>
               <div class="carousel-caption d-none d-md-block">
                 <h1>Kendrick Lamar & DonWilliams</h1>
@@ -133,8 +134,8 @@
   
             <div class="carousel-item" data-bs-interval="3000">
               <div class="d-flex">
-                <img src="projectpicts/Burna-Boy.webp" class="d-block w-50" alt="Tesla car" style="height:700px">
-                <img src="projectpicts/Juan_Luis.jpg" class="d-block w-50" alt="Tesla car" style="height:700px">
+                <img src="assets/Burna-Boy.webp" class="d-block w-50" alt="Tesla car" style="height:700px">
+                <img src="assets/Juan_Luis.jpg" class="d-block w-50" alt="Tesla car" style="height:700px">
               </div>
               <div class="carousel-caption d-none d-md-block">
                 <h1>Burna Boy & Juan Luis</h1>
@@ -156,7 +157,7 @@
 
       <div>
         <p class="text-white"> Thanks for visiting NConcert — your go-to for concert info and tickets!</p>
-        <p class="text-danger w-50"> <a href="buytickets_price.html" class="me-3 text-white">Check the pricing</a> -->Book now before tickets sell out!</p>
+        <p class="text-danger w-50"> <a href="pages/buytickets_price.html" class="me-3 text-white">Check the pricing</a> -->Book now before tickets sell out!</p>
 
       </div>
 
@@ -169,7 +170,7 @@
       </div>
 
       <div class="img-fluid">
-        <img class="att-image" src="projectpicts/ATT_Stadium.jpg">
+        <img class="att-image" src="assets/ATT_Stadium.jpg">
       </div>
     </main>
 
@@ -181,7 +182,7 @@
         </div>
 
         <div class="py-2">
-          <p class="text-light" style="padding-left:30%" id="rights">&copy; 2025 NConcert - Built by Ferdinand Niyongira</p>
+          <p class="text-light" style="padding-left:30%" id="rights">&copy; 2025 NConcert - Ferdinand Niyongira</p>
         </div>
       </div>
     </footer>

@@ -40,12 +40,17 @@ CREATE TABLE Employee(
     address VARCHAR(150)
 );
 
+CREATE TABLE Inquiry_status(
+    StatusID UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    status_name VARCHAR(100) NOT NULL UNIQUE
+);
+
 
 CREATE TABLE Inquiry(
     InquiryID UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     CustomerID UUID NOT NULL REFERENCES Customer(CustomerID),
+    StatusId UUID NOT NULL REFERENCES Inquiry_status(StatusID),
     inquiry_message TEXT NOT NULL,
-    inquiry_status  VARCHAR(50) NOT NULL,
     created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 

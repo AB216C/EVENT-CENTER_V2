@@ -14,7 +14,7 @@ INSERT INTO Customer(name, phone, email, address)
 VALUES
 ( 'James Saka' , '400-300-3330', 'jamess@gmail.com' , 'Ghana'),
 ( 'Messi Zack', '200-333-2100', 'messiz@gmail.com' , 'Portugal'),
-( 'Peter Kagabo','250-205-3030', 'peterk@gmail.com' , 'Tanzania');
+( 'Peter Cool','250-205-3030', 'peterc@gmail.com' , 'Tanzania');
 
 --  Location SEED DATA
 
@@ -33,30 +33,64 @@ VALUES
 ( 'Middle'),
 ( 'Back');
 
+-- INQUIRY_STATUS SEED DATA
+INSERT INTO Inquiry_status(status_name)
+VALUES
+('PENDING'),
+('UNDER_REVIEW'),
+('RESPONDED'),
+('AWAITING_CUSTOMER'),
+('RESOLVED'),
+('CLOSED');
+
 -- INQUIRY SEED DATA
 
-INSERT INTO Inquiry(CustomerID, Inquiry_message, inquiry_status)
+INSERT INTO Inquiry(CustomerID, StatusID, Inquiry_message)
 VALUES 
-((SELECT CustomerID FROM Customer WHERE email = 'jamess@gmail.com'), 'Awesome event', 'Pending'),
-((SELECT CustomerID FROM Customer WHERE email = 'jamess@gmail.com'), 'Best performance', 'Under_Review'),
-((SELECT CustomerID FROM Customer WHERE email = 'messiz@gmail.com'), 'Refund Request', 'Responded'),
-((SELECT CustomerID FROM Customer WHERE email = 'peterk@gmail.com'), 'Book an Appointment', 'Awaiting_Customer'),
-((SELECT CustomerID FROM Customer WHERE email = 'jamess@gmail.com'), 'Refund Request', 'Resolved'),
-((SELECT CustomerID FROM Customer WHERE email = 'messiz@gmail.com'), 'Book an appointment', 'Closed')
+((SELECT CustomerID FROM Customer WHERE email = 'jamess@gmail.com'), (SELECT StatusID FROM Inquiry_status WHERE status_name='PENDING'),'Awesome event'),
+((SELECT CustomerID FROM Customer WHERE email = 'jamess@gmail.com'), (SELECT StatusID FROM Inquiry_status WHERE status_name='UNDER_REVIEW'),'Best performance'),
+((SELECT CustomerID FROM Customer WHERE email = 'messiz@gmail.com'), (SELECT StatusID FROM Inquiry_status WHERE status_name='RESPONDED'),'Refund Request'),
+((SELECT CustomerID FROM Customer WHERE email = 'peterc@gmail.com'), (SELECT StatusID FROM Inquiry_status WHERE status_name='AWAITING_CUSTOMER'),'Book an Appointment'),
+((SELECT CustomerID FROM Customer WHERE email = 'jamess@gmail.com'), (SELECT StatusID FROM Inquiry_status WHERE status_name='RESOLVED'),'Refund Request'),
+((SELECT CustomerID FROM Customer WHERE email = 'messiz@gmail.com'), (SELECT StatusID FROM Inquiry_status WHERE status_name='CLOSED'),'Book an appointment')
 
 
-RETURNING InquiryID, CustomerID, Inquiry_message, inquiry_status, created_at;
+RETURNING InquiryID, CustomerID, StatusID, Inquiry_message, created_at;
 
+-- Department SEED DATA
+INSERT INTO Department(department_name)
+VALUES
+('Event Management'),
+('Artist Management'),
+('Inquiry Management'),
+('Customer Management'),
+('Booking Management'),
+('Ticket Management'),
+('Venue Management'),
+('System Administration');
+
+-- Employee SEED DATA
+INSERT INTO Employee(DepartmentID, name, phone, email, address)
+VALUES
+((SELECT DepartmentID from Department WHERE department_name = 'Event Management'), 'Karibu Simba', '400-300-3404','karibus@gmail.com', 'Canada'),
+((SELECT DepartmentID from Department WHERE department_name = 'Artist Management'), 'Godson Habari', '200-333-9393','gods@gmail.com', 'USA'),
+((SELECT DepartmentID from Department WHERE department_name  = 'Inquiry Management'), 'Kagabo Nzenze', '400-300-3456','kagabonz@gmail.com', 'RWANDA'),
+((SELECT DepartmentID from Department WHERE department_name  = 'Customer Management'), 'Kamanzi Jude', '400-300-3404','kamanzij@gmail.com', 'Burundi'),
+((SELECT DepartmentID from Department WHERE department_name  = 'Event Management'), 'Zigzag Peter', '400-300-3000','zigzagp@gmail.com', 'Tanzania');
 
 -- User_Account SEED DATA
 
-INSERT INTO User_Account(CustomerID, username, password_hash, account_status)
+INSERT INTO User_Account(CustomerID, EmployeeID, username, password_hash, account_status)
 VALUES
-((SELECT CustomerID FROM Customer WHERE email = 'jamess@gmail.com'),'James','hash_1', 'New'),
-((SELECT CustomerID FROM Customer WHERE email = 'messiz@gmail.com'), 'MessiZ','hash_2', 'Active'),
-((SELECT CustomerID FROM Customer WHERE email = 'peterk@gmail.com'), 'PeterK', 'hash_3', 'Closed')
+(NULL, (SELECT EmployeeID FROM Employee WHERE email='karibus@gmail.com' ), 'Karibu s','hash_1', 'New'),
+((SELECT CustomerID FROM Customer WHERE email = 'jamess@gmail.com'), NULL, 'James K','hash_2', 'Active'),
+(NULL,(SELECT EmployeeID FROM Employee WHERE email='gods@gmail.com'), 'Godson H','hash_3', 'New'),
+(NULL,(SELECT EmployeeID FROM Employee WHERE email='kagabonz@gmail.com'), 'Kagabo Nze','hash_5', 'New'),
+(NULL,(SELECT EmployeeID FROM Employee WHERE email='kamanzij@gmail.com'), 'Kamanzi Ju','hash_6', 'New'),
+((SELECT CustomerID FROM Customer WHERE email = 'messiz@gmail.com'),NULL, 'Messi Z','hash_7', 'Active'),
+((SELECT CustomerID FROM Customer WHERE email = 'peterc@gmail.com'),NULL, 'Peter C', 'hash_8', 'Closed')
 
-RETURNING AccountID, CustomerID, username, password_hash, account_status, created_at;
+RETURNING AccountID, CustomerID,EmployeeID, username, password_hash, account_status, created_at;
 
 -- Ticket SEED DATA
 
@@ -113,7 +147,7 @@ VALUES
 '2027-07-11', 1, 170),
 
 ((SELECT ArtistID FROM Artist WHERE email='kendl@gmail.com'),
-(SELECT CustomerID FROM Customer WHERE email = 'peterk@gmail.com'),
+(SELECT CustomerID FROM Customer WHERE email = 'peterc@gmail.com'),
 (SELECT LocationID FROM Location WHERE name = 'Patriot-Stadium'),
 (SELECT CategoryID FROM Seating_Category WHERE category_name = 'VIP'),
 '2027-08-17',1,150),
@@ -131,7 +165,7 @@ VALUES
 '2027-05-15', 1, 100),
 
 ((SELECT ArtistID FROM Artist WHERE email='burnab@gmail.com'),
-(SELECT CustomerID FROM Customer WHERE email = 'peterk@gmail.com'),
+(SELECT CustomerID FROM Customer WHERE email = 'peterc@gmail.com'),
 (SELECT LocationID FROM Location WHERE name = 'ATT-Stadium'), 
 (SELECT CategoryID FROM Seating_Category WHERE category_name = 'Back'),
 '2027-07-01', 2, 100)

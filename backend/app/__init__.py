@@ -1,7 +1,25 @@
+"""
+Application Main Factory
+
+Creates and configures the Flask Application and initializes database connectivity, enables cross-orgin requests, and registers API routes
+
+"""
 import os
 from flask import Flask
 from dotenv import load_dotenv
+
+#Import the shared SQLAlchemy database instance
 from app.extensions import db
+
+# from flask_cors import CORS
+
+
+#Import artist, Department model so SQLAlchemy registers them with the database metadata
+
+from app.models.artist import Artist
+from app.models.department import Department
+
+
 
 load_dotenv()               #Loads variables from .env file
 
@@ -10,6 +28,15 @@ def create_app():
     app.config["SQLALCHEMY_DATABASE_URI"] = os.getenv("DATABASE_URL")       #Retrieves my PostgreSQL connection URL
     app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
     db.init_app(app)
+
+
+    from app.routes.artist_routes import artist_bp
+    app.register_blueprint(artist_bp)
+
+    from app.routes.department_routes import department_bp
+    app.register_blueprint(department_bp)
+
+
     return app
 
 

@@ -19,6 +19,7 @@ from app.extensions import db
 from app.models.artist import Artist
 from app.models.department import Department
 from app.models.customer import Customer
+from app.models.employee import Employee
 
 
 
@@ -39,6 +40,9 @@ def create_app():
 
     from app.routes.customer_routes import customer_bp
     app.register_blueprint(customer_bp)
+
+    from app.routes.employee_routes import employee_bp
+    app.register_blueprint(employee_bp)
 
     return app
 

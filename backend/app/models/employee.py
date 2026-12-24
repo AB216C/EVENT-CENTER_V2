@@ -43,7 +43,13 @@ class Employee(db.Model):
         "address",db.String(150),nullable=False
     )
 
-department = db.relationship(
-    "Department",
-    back_populates="employees"
-)
+    department = db.relationship(
+        "Department",
+        back_populates="employees"
+    )
+
+    user_account = db.relationship(
+        "User_Account",
+        back_populates="employee",
+        uselist=False
+    )

@@ -13,7 +13,9 @@ class Customer(db.Model):
 
     #Primary Key: Uniquely identify each customer using UUID
     customer_id = db.Column(
-        "customerid",UUID(as_uuid=True),primary_key=True,default=uuid.uuid4
+        "customerid",UUID(as_uuid=True),
+        primary_key=True,
+        default=uuid.uuid4
     )
 
     #customer personal information
@@ -32,3 +34,8 @@ class Customer(db.Model):
         "address",db.String(150),nullable=False
     )
 
+    user_account = db.relationship(
+        "User_Account",
+        back_populates="customer",
+        uselist=False
+    )

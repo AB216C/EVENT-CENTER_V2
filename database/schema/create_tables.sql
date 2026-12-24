@@ -57,8 +57,8 @@ CREATE TABLE Inquiry(
 CREATE TABLE User_Account(
     AccountID UUID PRIMARY KEY DEFAULT gen_random_uuid(),
 
-    CustomerID UUID REFERENCES Customer(CustomerID),
-    EmployeeID UUID REFERENCES Employee(EmployeeID),
+    CustomerID UUID UNIQUE REFERENCES Customer(CustomerID),
+    EmployeeID UUID UNIQUE REFERENCES Employee(EmployeeID),
 
     username VARCHAR(50) NOT NULL UNIQUE,
     password_hash VARCHAR(255) NOT NULL,

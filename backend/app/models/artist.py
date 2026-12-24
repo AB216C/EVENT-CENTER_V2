@@ -43,6 +43,12 @@ class Artist(db.Model):
     songs = db.relationship(
         "Song",
         back_populates="artist",
-        cascade="all, delete-orphan"        #Deleting an artist will delete their associated songs
+        cascade="all, delete-orphan"    #Deleting an artist will delete their associated songs
+    )
+
+    events = db.relationship(
+        "Event",
+        back_populates="artist",
+        cascade="all, delete-orphan"    #Deleting an artist will delete their associated events
     )
 

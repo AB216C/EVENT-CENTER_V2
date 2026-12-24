@@ -5,9 +5,10 @@ SELECT * FROM Employee;
 SELECT * FROM Department;
 SELECT * FROM Inquiry_status;
 select * FROM Seating_category;
-SELECT * FROM artist;
+SELECT * FROM Artist;
 SELECT * FROM user_account;
 SELECT * FROM Song;
+SELECT * FROM Event;
 
 SELECT table_name
 FROM information_schema.tables

@@ -17,6 +17,17 @@ VALUES
 ((SELECT ArtistID FROM Artist WHERE email='kendl@gmail.com'), 'Humble', 'Award-Winning'),
 ((SELECT ArtistID FROM Artist WHERE email='juang@gmail.com'), 'Bachata', 'Best Music Video');
 
+-- EVENT SEED DATA
+
+INSERT INTO Event(ArtistID, event_title, performance_date, event_status)
+VALUES
+((SELECT ArtistID FROM Artist WHERE email='burnab@gmail.com'),'Christmass Eve', '2027-06-01', 'Scheduled'),
+((SELECT ArtistID FROM Artist WHERE email='donw@gmail.com'),'Friday Party', '2027-07-11','Completed'),
+((SELECT ArtistID FROM Artist WHERE email='kendl@gmail.com'),'Hangout Party', '2027-08-17','Pending'),
+((SELECT ArtistID FROM Artist WHERE email='juang@gmail.com'),'NewYear Groove', '2027-04-11','Happening'),
+((SELECT ArtistID FROM Artist WHERE email='burnab@gmail.com'),'Saturday Show', '2027-06-30','Scheduled'),
+((SELECT ArtistID FROM Artist WHERE email='donw@gmail.com'),'Friday Party', '2027-07-20','Cancelled');
+
 -- Customer SEED DATA
 
 INSERT INTO Customer(name, phone, email, address)
@@ -139,46 +150,39 @@ RETURNING LocationID, CategoryID, capacity, ticket_sold;
 -- Booking SEED DATA
 
 INSERT INTO Booking(ArtistID, CustomerID, LocationID, CategoryID,
-performance_date, ticket_quantity,booking_price)
+ticket_quantity,booking_price)
 
 VALUES
-
 ((SELECT ArtistID FROM Artist WHERE email='burnab@gmail.com'),
 (SELECT CustomerID FROM Customer WHERE email = 'jamess@gmail.com'),
 (SELECT LocationID FROM Location WHERE name = 'ATT-Stadium'), 
-(SELECT CategoryID FROM Seating_Category WHERE category_name = 'VIP'),
-'2027-01-30', 3, 600),
+(SELECT CategoryID FROM Seating_Category WHERE category_name = 'VIP'),3, 600),
 
 ((SELECT ArtistID FROM Artist WHERE email='donw@gmail.com'),
 (SELECT CustomerID FROM Customer WHERE email = 'messiz@gmail.com'),
 (SELECT LocationID FROM Location WHERE name = 'Memorial-Stadium'),
-(SELECT CategoryID FROM Seating_Category WHERE category_name = 'VIP'),
-'2027-07-11', 1, 170),
+(SELECT CategoryID FROM Seating_Category WHERE category_name = 'VIP'),1, 170),
 
 ((SELECT ArtistID FROM Artist WHERE email='kendl@gmail.com'),
 (SELECT CustomerID FROM Customer WHERE email = 'peterc@gmail.com'),
 (SELECT LocationID FROM Location WHERE name = 'Patriot-Stadium'),
-(SELECT CategoryID FROM Seating_Category WHERE category_name = 'VIP'),
-'2027-08-17',1,150),
+(SELECT CategoryID FROM Seating_Category WHERE category_name = 'VIP'),1,150),
 
 ((SELECT ArtistID FROM Artist WHERE email='kendl@gmail.com'),
 (SELECT CustomerID FROM Customer WHERE email = 'jamess@gmail.com'),
 (SELECT LocationID FROM Location WHERE name = 'ATT-Stadium'),
-(SELECT CategoryID FROM Seating_Category WHERE category_name = 'VIP'),
-'2027-08-11',5, 350),
+(SELECT CategoryID FROM Seating_Category WHERE category_name = 'VIP'),5, 350),
 
 ((SELECT ArtistID FROM Artist WHERE email='donw@gmail.com'),
 (SELECT CustomerID FROM Customer WHERE email = 'messiz@gmail.com'),
 (SELECT LocationID FROM Location WHERE name = 'Memorial-Stadium'),
-(SELECT CategoryID FROM Seating_Category WHERE category_name = 'Front'),
-'2027-05-15', 1, 100),
+(SELECT CategoryID FROM Seating_Category WHERE category_name = 'Front'),1, 100),
 
 ((SELECT ArtistID FROM Artist WHERE email='burnab@gmail.com'),
 (SELECT CustomerID FROM Customer WHERE email = 'peterc@gmail.com'),
 (SELECT LocationID FROM Location WHERE name = 'ATT-Stadium'), 
-(SELECT CategoryID FROM Seating_Category WHERE category_name = 'Back'),
-'2027-07-01', 2, 100)
+(SELECT CategoryID FROM Seating_Category WHERE category_name = 'Back'), 2, 100)
 
-RETURNING BookingID, ArtistID, CustomerID, LocationID, CategoryID, 
-        performance_date, ticket_quantity, booking_price, booking_date;
+RETURNING BookingID, ArtistID, CustomerID, LocationID, CategoryID,
+        ticket_quantity, booking_price, booking_date;
 

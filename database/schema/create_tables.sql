@@ -16,6 +16,22 @@ CREATE TABLE Song(
 
 );
 
+CREATE TABLE Event(
+    EventID UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    ArtistID UUID NOT NULL REFERENCES Artist(ArtistID),
+    event_title VARCHAR(100) NOT NULL, 
+    performance_date DATE NOT NULL,
+    event_status VARCHAR(100) NOT NULL DEFAULT 'Scheduled',
+
+    CHECK (event_status IN(
+        'Pending',
+        'Scheduled',
+        'Happening',
+        'Completed',
+        'Cancelled'
+    ))
+);
+
 
 CREATE TABLE Customer(
     CustomerID UUID PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -95,7 +111,6 @@ CREATE TABLE Booking(
     CustomerID UUID NOT NULL REFERENCES Customer(CustomerID),
     LocationID UUID NOT NULL,
     CategoryID UUID NOT NULL,
-    performance_date DATE NOT NULL,
     ticket_quantity INTEGER NOT NULL CHECK(ticket_quantity>0),
     booking_price DECIMAL(10,2) NOT NULL CHECK(booking_price>=0),
     booking_date TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,

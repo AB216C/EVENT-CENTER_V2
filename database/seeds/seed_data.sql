@@ -1,12 +1,21 @@
 
 -- Artist SEED DATA
 
-INSERT INTO Artist(name, phone, email, address, summary_bio ) 
+INSERT INTO Artist(name, phone, email, address, summary_bio, image_url ) 
 VALUES
-('Burna Boy', '250-444-4443','burnab@gmail.com','Nigeria', '2023 BET Awards'),
-('Don William', '250-343-4543' , 'donw@gmail.com' , 'Ohio' , 'Internationally-Recognized'),
-('Kendrick Lamar' , '250-222-3333', 'kendl@gmail.com', 'California' , 'Best Rap Album'),
-( 'Juan Guerra' , '250-400-5003' , 'juang@gmail.com' , 'Mexico' , 'Best-selling Latin music Artist');
+('Burna Boy', '250-444-4443','burnab@gmail.com','Nigeria', '2023 BET Awards', 'assets/Burna-Boy.webp'),
+('Don William', '250-343-4543' , 'donw@gmail.com' , 'Ohio' , 'Internationally-Recognized','assets/donwilliam_pic.jpg'),
+('Kendrick Lamar' , '250-222-3333', 'kendl@gmail.com', 'California' , 'Best Rap Album','assets/Kendrick Lamar.avif'),
+('Juan Guerra', '250-400-5003' , 'juang@gmail.com' , 'Mexico' , 'Best-selling Latin music Artist', 'assets/Juan_Luis.jpg');
+
+-- Song Seed Data
+
+INSERT INTO Song(ArtistID, song_title, song_recognition)
+VALUES 
+((SELECT ArtistID FROM Artist WHERE email='burnab@gmail.com'), 'City Boys', 'Popular'),
+((SELECT ArtistID FROM Artist WHERE email='donw@gmail.com'), 'I Believe in You', 'Award-Nominated'),
+((SELECT ArtistID FROM Artist WHERE email='kendl@gmail.com'), 'Humble', 'Award-Winning'),
+((SELECT ArtistID FROM Artist WHERE email='juang@gmail.com'), 'Bachata', 'Best Music Video');
 
 -- Customer SEED DATA
 

@@ -39,6 +39,11 @@ class ArtistSchema(Schema):
         required=False,
         allow_none=True
     )
+    #Artist image
+    image_url=fields.String(
+        required=True,
+        validate=validate.Length(max=500)
+    )
 
 # Single artist Schema
 artist_schema = ArtistSchema()

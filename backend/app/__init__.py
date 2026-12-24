@@ -18,6 +18,7 @@ from app.models.department import Department
 from app.models.customer import Customer
 from app.models.employee import Employee
 from app.models.user_account import User_Account
+from app.models.song import Song
 
 load_dotenv()               #Loads variables from .env file
 
@@ -41,6 +42,9 @@ def create_app():
 
     from app.routes.user_account_routes import user_account_bp
     app.register_blueprint(user_account_bp)
+
+    from app.routes.song_routes import song_bp
+    app.register_blueprint(song_bp)
 
     return app
 

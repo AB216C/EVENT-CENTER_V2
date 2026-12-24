@@ -36,3 +36,13 @@ class Artist(db.Model):
         "summary_bio", db.TEXT
     )
 
+    image_url = db.Column(
+        "image_url",db.String(500), nullable=False
+    )
+
+    songs = db.relationship(
+        "Song",
+        back_populates="artist",
+        cascade="all, delete-orphan"        #Deleting an artist will delete their associated songs
+    )
+

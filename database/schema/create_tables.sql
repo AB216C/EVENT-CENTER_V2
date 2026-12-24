@@ -4,8 +4,18 @@ CREATE TABLE Artist(
     phone VARCHAR(25),
     email VARCHAR(250) NOT NULL UNIQUE,
     address VARCHAR(150),
-    summary_bio  TEXT
+    summary_bio  TEXT,
+    image_url VARCHAR(500)
 );
+
+CREATE TABLE Song(
+    SongID UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    ArtistID UUID NOT NULL REFERENCES Artist(ArtistID),
+    song_title VARCHAR(100) NOT NULL,
+    song_recognition VARCHAR(100) NOT NULL 
+
+);
+
 
 CREATE TABLE Customer(
     CustomerID UUID PRIMARY KEY DEFAULT gen_random_uuid(),

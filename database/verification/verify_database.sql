@@ -7,6 +7,7 @@ SELECT * FROM Inquiry_status;
 select * FROM Seating_category;
 SELECT * FROM artist;
 SELECT * FROM user_account;
+SELECT * FROM Song;
 
 SELECT table_name
 FROM information_schema.tables
@@ -44,3 +45,10 @@ HAVING COUNT(*) > 1;
 ALTER TABLE user_account
 ADD CONSTRAINT uq_user_account_employee
 UNIQUE (employeeid);
+
+SELECT
+    a.name,
+    s.song_title,
+    s.song_recognition
+FROM Artist a
+JOIN Song s ON a.ArtistID = s.ArtistID;

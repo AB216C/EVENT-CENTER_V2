@@ -32,5 +32,11 @@ venv/
 .coverage
 
 
+# Python
+__pycache__/
+*.py[cod]
+backend/venv/
 
+# Git backup
+backend-git-backup/
 

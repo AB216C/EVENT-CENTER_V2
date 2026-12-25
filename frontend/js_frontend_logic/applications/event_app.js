@@ -199,4 +199,5 @@ async function displayEvents(){
 displayEvents();
 
 
+
 console.log("Event application loaded successfully")

@@ -9,7 +9,7 @@ from app.models.event import Event
 #Retrieve all event records
 
 def get_all_events():
-    return Event.query.order_by(Event.event_title).all() #Sort events names alphabetically
+    return Event.query.order_by(Event.performance_date.asc()).all() #Sort events names alphabetically
 
 #Retrieve a specific event by id
 def get_event_by_id(event_id):

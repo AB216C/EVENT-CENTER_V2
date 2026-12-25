@@ -5,6 +5,7 @@ Creates and configures the Flask Application and initializes database connectivi
 """
 import os
 from flask import Flask
+from flask_cors import CORS
 from dotenv import load_dotenv
 
 #Import the shared SQLAlchemy database instance
@@ -27,6 +28,9 @@ def create_app():
     app = Flask(__name__)
     app.config["SQLALCHEMY_DATABASE_URI"] = os.getenv("DATABASE_URL")       #Retrieves my PostgreSQL connection URL
     app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
+
+    #Allow the local fronend served by Live Server to call this API
+    CORS(app, origins=["http://127.0.0.1:5500"])
     db.init_app(app)
 
     from app.routes.artist_routes import artist_bp

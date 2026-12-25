@@ -11,4 +11,5 @@ Documents the expected structure of Artist data usedd throughout the frontend
  * @property {string} email
  * @property {string} address
  * @property {string} summary_bio
+ * @property {string} image_url
 */

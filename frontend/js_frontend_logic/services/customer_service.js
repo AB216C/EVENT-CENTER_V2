@@ -6,17 +6,17 @@ customer API using HTTP requests.
 
 import {Customer} from '../types/customer';
 
-/** @typedef {import('..types/customer.js').customer} customer*/
+/** @typedef {import('../types/customer.js').Customer} Customer*/
 //Backend customer API Configuration
 //Define the base URL used for all customer-related API requests
 
-const API_URL = 'http://127.0.0.1:5000/api/customers'
+const API_URL = 'http://127.0.0.1:5000/api/customers/';
 
 //Retrieves all customer from the backend.
 
 /** @returns {Promise<Customer[]>} */
 export async function getCustomer(){
-    const response = await fetctch(API_URL)
+    const response = await fetch(API_URL)
 
     //Check whether the backend successfully processed the request
     if(!response.ok)

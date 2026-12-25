@@ -138,6 +138,7 @@ div p a {
       cursor:pointer;
     }
 
+    /* SIN IN AND SIN UP STYLING SECTION */
     .sign-in{
       position:absolute;
       top:27%;
@@ -155,3 +156,45 @@ div p a {
       color:white;
       font-weight:bold;
     }
+
+    /* EVENT STYLING SECTION */
+    .event_card_image{
+      width:100%;
+      height:280px;
+      object-fit:cover;
+      object-position:center 10%;
+      display:block;
+
+    }
+
+    .status-scheduled{
+      color:#084298;
+      font-weight:bold;
+      font-size:large;
+    }
+
+    .status-pending{
+      color:#bcc0be;
+      font-weight:bold;
+      font-size:large;
+    }
+
+    .status-happening{
+      color:#0bc17e;
+      font-weight:bold;
+      font-size:large;
+    }
+
+    .status-completed{
+      color:#084298;
+      font-weight:bold;
+      font-size:large;
+    }
+
+    .status-cancelled{
+      color:#7e0e17;
+      font-weight:bold;
+      font-size:large;
+    }
+
+

@@ -84,62 +84,83 @@
       </nav>
     </header>
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <!---Event main codes-->
     <main>
+      <div class="container-fluid my-5 px-4">
 
-      <style>
+        <h1 class="text-light mb-4">Upcoming Events</h1>
 
-      </style>
 
-      <div class="container-fluid w-100 mx-2 my-5">
-        <div class="d-flex w-100">
-            <div class="w-50 mx-3 my-3">
-                <div>
-                  <p><a class="text-light fs-2" href="artist_burnab.html">Burna Boy</a></p>
-                  <a href="artist_burnab.html"> <img style="width:100%; height:400px" src="../assets/Burna-Boy.webp"></a>
-                </div>
-                <div class="d-flex justify-content-between me-2 my-1">
-                  <button class="btn btn-success py-2">March 16, 2026</button>
-                  <button class="btn btn-primary me-4 mx-3"><a href="buytickets_price.html" class="text-white text-decoration-none">Buy Ticket</a></button>
-                </div>
-            </div>
+        <!--JAVASCRIPT WILL INSERT CARDS HERE-->
+        <div id="event-container" class="row g-4"></div>
 
-            <div class="w-50 mx-3 my-3">
-              <div>
-                <p><a class="text-light fs-2" href="artist_don.html">Don William</a></p>
-                <a href="artist_don.html"><img style="width:100%;height:400px" src="../assets/DONWILLIAMS.jpg"></a>
-                </div>
-                <div class="d-flex justify-content-between me-2">
-                  <button class="btn btn-success py-2">May 17, 2026</button>
-                  <button class="btn btn-primary mx-3 "><a href="buytickets_price.html" class="text-white text-decoration-none">Buy Ticket</a></button>
-                </div>
-            </div>
-        </div>
 
-        <div class="d-flex w-100">
-          <div class="w-50 mx-3">
-            <div>
-              <p><a class="text-light fs-2" href="artist_kendrick.html">Kendrick Lamar</a></p>
-              <a href="artist_kendrick.html"><img style="width:100%;height:400px" src="../assets/Kendrick Lamar.avif"></a>
-            </div>
-            <div class="d-flex justify-content-between me-2 my-1">
-              <button class="btn btn-success py-2">June 28, 2026</button>
-              <button class="btn btn-primary me-4 mx-3"><a href="buytickets_price.html" class="text-white text-decoration-none">Buy Ticket</a></button>
-            </div>
-          </div>
+        <!--Display loading or error messages-->
+        <p id="event-message" class="text-light mt-3"></p>
 
-          <div class="w-50 mx-3">
-              <div>
-                <p><a class="text-light fs-2" href="artist_Juan.html">Juan Guerra</a></p>
-                <a href="artist_Juan.html"><img style="width:100%;height:400px" src="../assets/Juan_Luis.jpg"></a>
-              </div>
-              <div class="d-flex justify-content-between me-2 my-1">
-                <button class="btn btn-success py-2">August 30, 2026</button>
-                <button class="btn btn-primary mx-3"><a href="buytickets_price.html" class="text-white text-decoration-none">Buy Ticket</a></button>
-              </div>
-          </div>
-        </div>
+
       </div>
     </main>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     <footer class="bg-info py-3">
       <div class="container-fluid d-block ">
         <div class="py-2">
@@ -162,6 +183,18 @@
       src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.min.js"
       integrity="sha384-BBtl+eGJRgqQAUMxJ7pMwbEyER4l1g+O15P+16Ep7Q9Q+zqX6gSbd85u4mG4QzX+"
       crossorigin="anonymous"
+    ></script>
+
+
+
+
+
+
+
+    <!---EVENT ORIENTED JAVA SCRIPT CODE-->
+    <script
+      type="module"
+      src="../js_frontend_logic/applications/event_app.js"
     ></script>
   </body>
 </html>

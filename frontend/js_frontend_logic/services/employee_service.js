@@ -6,17 +6,17 @@ employee API using HTTP requests.
 
 import {Employee} from '../types/employee';
 
-/** @typedef {import('..types/employee.js').employee} employee*/
+/** @typedef {import('../types/employee.js').Employee} Employee*/
 //Backend employee API Configuration
 //Define the base URL used for all employee-related API requests
 
-const API_URL = 'http://127.0.0.1:5000/api/employees'
+const API_URL = 'http://127.0.0.1:5000/api/employees/';
 
 //Retrieves all employee from the backend.
 
 /** @returns {Promise<Employee[]>} */
-export async function getEmployee(){
-    const response = await fetctch(API_URL)
+export async function getEmployees(){
+    const response = await fetch(API_URL)
 
     //Check whether the backend successfully processed the request
     if(!response.ok)

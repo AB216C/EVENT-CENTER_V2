@@ -40,6 +40,8 @@ class Artist(db.Model):
         "image_url",db.String(500), nullable=False
     )
 
+
+    #RELATIONSHIPS-Artist with other tables
     songs = db.relationship(
         "Song",
         back_populates="artist",

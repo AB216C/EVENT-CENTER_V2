@@ -4,19 +4,19 @@ Handles communication between frontend and the backend
 event API using HTTP requests.
 */
 
-import {Event} from '../types/event';
+// import {Event} from '../types/event';
 
-/** @typedef {import('..types/event.js').event} event*/
+/** @typedef {import('../types/event.js').Event} Event*/
 //Backend event API Configuration
 //Define the base URL used for all event-related API requests
 
-const API_URL = 'http://127.0.0.1:5000/api/events'
+const API_URL = 'http://127.0.0.1:5000/api/events/';
 
 //Retrieves all event from the backend.
 
 /** @returns {Promise<Event[]>} */
-export async function getEvent(){
-    const response = await fetctch(API_URL)
+export async function getEvents(){
+    const response = await fetch(API_URL)
 
     //Check whether the backend successfully processed the request
     if(!response.ok)

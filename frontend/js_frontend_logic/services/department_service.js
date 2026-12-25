@@ -6,17 +6,17 @@ department API using HTTP requests.
 
 import {Department} from '../types/department';
 
-/** @typedef {import('..types/department.js').department} department*/
+/** @typedef {import('../types/department.js').Department} Department*/
 //Backend department API Configuration
 //Define the base URL used for all department-related API requests
 
-const API_URL = 'http://127.0.0.1:5000/api/departments'
+const API_URL = 'http://127.0.0.1:5000/api/departments/';
 
 //Retrieves all department from the backend.
 
 /** @returns {Promise<Department[]>} */
-export async function getDepartment(){
-    const response = await fetctch(API_URL)
+export async function getDepartments(){
+    const response = await fetch(API_URL)
 
     //Check whether the backend successfully processed the request
     if(!response.ok)

@@ -4,19 +4,19 @@ Handles communication between frontend and the backend
 Artist API using HTTP requests.
 */
 
-import {Artist} from '../types/artist';
+// import {Artist} from '../types/artist';
 
-/** @typedef {import('..types/artist.js').Artist} Artist*/
+/** @typedef {import('../types/artist.js').Artist} Artist*/
 //Backend artist API Configuration
 //Define the base URL used for all artist-related API requests
 
-const API_URL = 'http://127.0.0.1:5000/api/artists'
+const API_URL = 'http://127.0.0.1:5000/api/artists/';
 
 //Retrieves all Artist from the backend.
 
 /** @returns {Promise<Artist[]>} */
-export async function getArtist(){
-    const response = await fetctch(API_URL)
+export async function getArtists(){
+    const response = await fetch(API_URL)
 
     //Check whether the backend successfully processed the request
     if(!response.ok)

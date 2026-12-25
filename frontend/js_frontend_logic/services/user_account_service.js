@@ -6,11 +6,11 @@ user_account API using HTTP requests.
 
 import {User_Account} from '../types/user_account';
 
-/** @typedef {import('..types/user_account.js').user_account} user_account*/
+/** @typedef {import('..types/user_account.js').User_Account} User_Account*/
 //Backend user_account API Configuration
 //Define the base URL used for all user_account-related API requests
 
-const API_URL = 'http://127.0.0.1:5000/api/user_accounts'
+const API_URL = 'http://127.0.0.1:5000/api/user_accounts/';
 
 //Retrieves all user_account from the backend.
 

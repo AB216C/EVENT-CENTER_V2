@@ -111,9 +111,16 @@ function createEventCard(event, artist){
         `event-status ${statusClasses[event.event_status]||""}`;
     eventStatus.textContent=event.event_status;
 
+    const artistLink=document.createElement("a");
+    artistLink.href=`artist_details.html?artist_id=${artist.artist_id}`;
+    artistLink.className="btn btn-outline-info d-block mb-2";
+    artistLink.textContent="Learn more about the artist ->";
+
+
+
     const ticketLink = document.createElement("a");
     ticketLink.href = "buytickets_price.html";
-    ticketLink.className = "btn btn-primary";
+    ticketLink.className = "btn btn-primary d-block";
     ticketLink.textContent = "Buy Ticket";
 
     cardBody.append(
@@ -121,6 +128,7 @@ function createEventCard(event, artist){
         eventTitle,
         performanceDate,
         eventStatus,
+        artistLink,
         ticketLink
     );
 

@@ -22,4 +22,3 @@ RUN BACKEND
 cd backend 
 source venv/bin/activate
 ./venv/bin/python run.py
-

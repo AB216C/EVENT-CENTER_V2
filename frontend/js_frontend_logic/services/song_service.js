@@ -4,7 +4,7 @@ Handles communication between frontend and the backend
 song API using HTTP requests.
 */
 
-import {Song} from '../types/song';
+// import {Song} from '../types/song';
 
 /** @typedef {import('../types/song.js').Song} Song*/
 //Backend song API Configuration
@@ -15,7 +15,7 @@ const API_URL = 'http://127.0.0.1:5000/api/songs/';
 //Retrieves all song from the backend.
 
 /** @returns {Promise<Song[]>} */
-export async function getSong(){
+export async function getSongs(){
     const response = await fetch(API_URL)
 
     //Check whether the backend successfully processed the request

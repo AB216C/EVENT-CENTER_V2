@@ -6,9 +6,9 @@ SELECT * FROM Department;
 SELECT * FROM Inquiry_status;
 select * FROM Seating_category;
 SELECT * FROM Artist;
-SELECT * FROM user_account;
 SELECT * FROM Song;
 SELECT * FROM Event;
+SELECT * FROM user_account;
 
 SELECT table_name
 FROM information_schema.tables

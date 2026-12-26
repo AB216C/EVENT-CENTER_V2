@@ -15,7 +15,8 @@ VALUES
 ((SELECT ArtistID FROM Artist WHERE email='burnab@gmail.com'), 'City Boys', 'Popular'),
 ((SELECT ArtistID FROM Artist WHERE email='donw@gmail.com'), 'I Believe in You', 'Award-Nominated'),
 ((SELECT ArtistID FROM Artist WHERE email='kendl@gmail.com'), 'Humble', 'Award-Winning'),
-((SELECT ArtistID FROM Artist WHERE email='juang@gmail.com'), 'Bachata', 'Best Music Video');
+((SELECT ArtistID FROM Artist WHERE email='juang@gmail.com'), 'Bachata', 'Best Music Video'),
+((SELECT ArtistID FROM Artist WHERE email='burnab@gmail.com'), 'On The Low', 'Not recognized yet');
 
 -- EVENT SEED DATA
 
